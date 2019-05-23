@@ -11,11 +11,41 @@ In order to estimate how likely it is that a word is written in a particular lan
 [tekening van sliding window]
 Afterwards, we converted the raw frequencies into log probabilities by dividing the frequency of each trigram by the total number of trigrams in the corpus and take the 10-based logarithm. The language model, then, is simply a list of all trigrams in the corpus of a language, along with their respective frequencies and log probabilities. The table below shows an overview of the three most frequent trigrams for each of the language models, along with their raw frequencies in the reference corpora and their log probabilities.
 
-[tabel met meest frequente trigrams]
+Top Trigrams Early Modern English | Log Probability
+--| --
+"the" | -1.60
+" th" | -1.62
+"he " | -1.81
+"and" | -1.96
+" nd" | -1.99
 
-With this information in mind, Heimdall is well equipped to estimate the language of a word based on its trigrams. When Heimdall is presented with a word from an input text, it normalises it in the same way as it normalised its reference corpora (i.e. capitals are lowercased, "ſ" becomes "s" and spaces are added), it collects all character trigrams, looks up their log probabilities in all language models and adds them for each model separately. As such, it's got an estimate of how "typical" the character sequences in the word are for every language.
+Top Trigrams Early Modern French | Log Probability
+--| --
+" de" | -1.93
+" le" | -2.02
+" de" | -2.03
+"es " | -2.05
+" qu" | -2.07
 
-## Sequence tagging
+Top Trigrams Medieval Latin | Log Probability
+--| --
+"um " | -2.15
+" in" | -2.23
+" qu" | -2.24
+"us " | -2.24
+"is " | -2.27
+
+With this information in mind, Heimdall is well equipped to estimate the language of a word based on its trigrams. When Heimdall is presented with a word from an input text, it normalises it in the same way as it normalised its reference corpora (i.e. capitals are lowercased, "ſ" becomes "s" and spaces are added), it collects all character trigrams, looks up their log probabilities in all language models and adds them for each model separately. As such, he computes an estimate of how "typical" the character sequences in the word are for every language.
+
+To make the model more robust, Heimdall does not use the raw probabilities of the words in the various languages to make its judgements. Instead, the probabilities are converted into scores. A word is assigned a score of 0 if its probability in the default language is higher than its probability in the foreign language. The score of 0.5 is assigned when it's more likely in the foreign language as in the default language. If the probability of a score in the foreign language outweighs that in the default language *and all other foreign languages* by a large margin, it gets assigned a score of 1. You can find the formulae for this conversion in the table below.
+
+[Conversion table]
+
+Because the score of a word relies on its probability in the reference language and *all* foreign languages are in competition with each other. This has implications for its accuracy: if a French word is easily recognised as "not English", but looks somewhat like Latin, it will receive a score of 0.5 when Heimdall is set to detect both Latin and French, but a score of 1 when Heimdall is only actively looking for French. Bear this in mind when you select your languages: if a language is hard to detect, it might be better to have Heimdall look for that language alone, because it removes some of the competition. The downside is that sequences in another foreign language (one that Heimdall isn't looking for at that moment) will probably be ascribed mistakenly to that foreign language as well.
+
+## Sequence detection
+
+Once Heimdall has an estimate of how likely certain words are in certain languages, it 
 
 # Word length normalisation?
 Longer words have more trigrams than shorter words. It seemed fair to divide each word's log probability by the number of trigrams the word contains: as the log probabilities are negative numbers, longer words will end up with a smaller probability than shorter words because they're the sum of more negative numbers. It turned out that word length normalisation did improve the accuracy of the word estimates, in particular for longer words. Without normalisation, longer words with latinate affixes (e.g. *ab*solute, *con*spiracy) were systematically judged as Latin. With normalisation, they were treated as English.
