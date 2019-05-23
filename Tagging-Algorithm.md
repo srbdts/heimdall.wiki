@@ -17,11 +17,8 @@ With this information in mind, Heimdall is well equipped to estimate the languag
 
 ## Sequence tagging
 
-# Is it accurate?
-
-While setting the hyperparameters, 
-## Word length normalisation
-We tried to improve the trigram estimates by dividing the trigram probability of a word by the number of trigrams it has: as the log probabilities are negative numbers, longer words will end up with a smaller probability than shorter words because they're the sum of more negative numbers. It turned out that word length normalisation did improve the accuracy of the word estimates, in particular for longer words. Without normalisation, longer words with latinate affixes (e.g. *ab*solute, *con*spiracy) were systematically judged as Latin. With normalisation, they were treated as English.
+# Word length normalisation?
+Longer words have more trigrams than shorter words. It seemed fair to divide each word's log probability by the number of trigrams the word contains: as the log probabilities are negative numbers, longer words will end up with a smaller probability than shorter words because they're the sum of more negative numbers. It turned out that word length normalisation did improve the accuracy of the word estimates, in particular for longer words. Without normalisation, longer words with latinate affixes (e.g. *ab*solute, *con*spiracy) were systematically judged as Latin. With normalisation, they were treated as English.
 
 The implementation of the more accurate word recogniser had a surprising effect: with word length normalisation in place, the model actually performed significantly *worse*, with both precision and recall dropping below the levels of their unnormalized counterparts. It looks like underestimation the chances of a word being foreign is more harmful to the performance of the modal than overestimation. Here's why:
 
