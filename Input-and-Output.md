@@ -1,3 +1,5 @@
+# Compatible formats
+
 Heimdall is compatible with all plain text files and most xml-files. Note that Xml-files are only processable if they have a dedicated tag to mark every word. In the following snippet, taken from the EMMA corpus, this tag is *&lt;w&gt;*. It does not matter if the tag has additional attributes or not - Heimdall will work as long as all relevant text in the file is immediately enclosed by a tag of the same kind.
 
 ```xml
@@ -19,4 +21,7 @@ This implies that:
 1.  Foreign language sequences that stretch beyond a single *&lt;p&gt;* element will not be retrieved in their entirety (but may be retrieved in parts, each part bound by the *&lt;p&gt;* element it's embedded in). 
 
 If your xml-texts have tags at various levels of granularity, it's probably best to experiment with the section tags a bit. Smaller sections (like lines) might lead to better detection of the boundaries of a foreign sequence if these boundaries coincide with a line boundary, but systematically prevent you from finding larger foreign languge spans. Bigger sections (like entire documents) enable you to detect longer sequences, but they ignore information about the internal structure of your document, which may lead to a poorer detection of foreign sequence boundaries.
+
+# Sample Directories
+
   
