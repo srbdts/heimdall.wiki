@@ -1,5 +1,3 @@
-# Optimizing the performance
-## Precision and recall
 
 ## Parameter tweaking
 
