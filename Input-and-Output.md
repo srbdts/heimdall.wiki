@@ -20,7 +20,7 @@ This implies that:
 1.  Word-tags not enclosed in *&lt;p&gt;* elements will be skipped;
 1.  Foreign language sequences that stretch beyond a single *&lt;p&gt;* element will not be retrieved in their entirety (but may be retrieved in parts, each part bound by the *&lt;p&gt;* element it's embedded in). 
 
-If your xml-texts have tags at various levels of granularity, it's probably best to experiment with the section tags a bit. Smaller sections (like lines) might lead to better detection of the boundaries of a foreign sequence if these boundaries coincide with a line boundary, but systematically prevent you from finding larger foreign languge spans. Bigger sections (like entire documents) enable you to detect longer sequences, but they ignore information about the internal structure of your document, which may lead to a poorer detection of foreign sequence boundaries.
+If your xml-texts have tags at various levels of granularity, it's probably best to experiment with the section tags a bit. Smaller sections (like lines) might lead to better detection of the boundaries of a foreign sequence if these boundaries coincide with a line boundary, but systematically prevent you from finding larger foreign language spans. Bigger sections (like entire documents) enable you to detect longer sequences, but they ignore the internal structure of your document, which may lead to a poorer detection of foreign sequence boundaries.
 
 # Sample Directories
 
