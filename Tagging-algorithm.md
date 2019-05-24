@@ -11,6 +11,11 @@ In order to estimate how likely it is that a word is written in a particular lan
 [tekening van sliding window]
 Afterwards, we converted the raw frequencies into log probabilities by dividing the frequency of each trigram by the total number of trigrams in the corpus and take the 10-based logarithm. The language model, then, is simply a list of all trigrams in the corpus of a language, along with their respective frequencies and log probabilities. The table below shows an overview of the three most frequent trigrams for each of the language models, along with their raw frequencies in the reference corpora and their log probabilities.
 
+Rank | Early Modern English | Early Modern French | Medieval Latin
+| trigram (logprob) | trigram (logprob) | trigram (logprob)
+--|--|--|--
+1 | "the" (-1.60) | " de" (-1.93) | "um " (-2.15)
+
 Top Trigrams Early Modern English | Log Probability
 --| --
 "the" | -1.60
