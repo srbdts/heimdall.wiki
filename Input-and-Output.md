@@ -22,6 +22,5 @@ This implies that:
 
 If your xml-texts have tags at various levels of granularity, it's probably best to experiment with the section tags a bit. Smaller sections (like lines) might lead to better detection of the boundaries of a foreign sequence if these boundaries coincide with a line boundary, but systematically prevent you from finding larger foreign language spans. Bigger sections (like entire documents) enable you to detect longer sequences, but they ignore the internal structure of your document, which may lead to a poorer detection of foreign sequence boundaries.
 
-# Sample Directories
 
   
